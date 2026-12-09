@@ -58,7 +58,7 @@ export default function Contact() {
                 href="mailto:tecnico@gmail.com" 
                 className="inline-flex items-center gap-2 text-white hover:text-sky-400 font-extrabold text-base sm:text-lg tracking-wide border-b border-dashed border-slate-700 hover:border-sky-400 pb-0.5 transition-colors group/link"
               >
-                tecnico@gmail.com
+                info@tecnicoepc.com
                 <ChevronRight size={16} className="text-slate-500 group-hover/link:text-sky-400 transform group-hover/link:translate-x-0.5 transition-all" />
               </a>
               <p className="text-[11px] text-slate-400 font-medium leading-relaxed pt-2">

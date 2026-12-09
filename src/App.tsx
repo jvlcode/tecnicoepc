@@ -19,7 +19,7 @@ import RiskManagementProject from "./RiskManagementProject";
 
 export default function App() {
   return (
-    <BrowserRouter basename="/tecnicoepc">
+    <BrowserRouter >
       <Routes>
         {/* Primary Page Routes */}
         <Route path="/" element={<Home />} />

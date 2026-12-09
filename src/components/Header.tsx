@@ -74,20 +74,20 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 bg-white/80 backdrop-blur-xl z-50 border-b border-slate-200/50 transition-all">
+    <header className="sticky top-0 bg-white/95 backdrop-blur-xl z-50 border-b border-slate-200/50 transition-all">
       <div className="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
         
         {/* Left Side: Logo */}
         <div className="flex items-center gap-3 group cursor-pointer flex-1 justify-start">
-          <div className="relative p-1.5 bg-gradient-to-br from-white to-slate-100 rounded-xl border border-slate-200 shadow-sm group-hover:shadow-md transition-all duration-300">
-            <img
-              src="https://www.tecnicoepc.com/wp-content/uploads/2023/02/download-49.jpeg"
-              alt="Tecnico EPC Logo"
-              className="h-11 w-auto object-contain mix-blend-multiply"
-            />
-          </div>
+        
           <div>
-            <div className="font-black text-2xl tracking-tight bg-gradient-to-r from-slate-900 via-[#0B6C98] to-slate-900 bg-clip-text text-transparent">Tecnico EPC</div>
+            <a href={`${import.meta.env.BASE_URL}`}>
+              <img
+                src={`${import.meta.env.BASE_URL +"logo.jpg"}`}
+                alt="Tecnico EPC Logo"
+                className="h-11 w-auto object-contain mix-blend-multiply "
+              />
+            </a>
             <div className="text-[9px] uppercase font-bold tracking-widest text-slate-400">Engineering Excellence</div>
           </div>
         </div>
