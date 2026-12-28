@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // MaintenanceManagementProjects.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -18,7 +19,7 @@ const projectsData = [
   {
     title: "LNG Maintenance Management System Implementation",
     location: "Sabine Pass & Enterprise Facilities, USA",
-    image: import.meta.env.BASE_URL + "image28.png",
+    image: import.meta.env.BASE_URL + "image28.webp",
     description:
       "Long-term structural consultation contract to architect, build, and deploy an enterprise asset maintenance management strategy for two flagship LNG liquefaction complexes. Program execution uses IBM's Maximo software platform to comprehensively standardize critical component maintenance, repairable spares workflows, and turnarounds.",
     equipment: [
@@ -40,7 +41,7 @@ const projectsData = [
   {
     title: "Gas Processing Facility Maintenance Management System",
     location: "Reeves County, TX, USA",
-    image: import.meta.env.BASE_URL + "image28.png",
+    image: import.meta.env.BASE_URL + "image28.webp",
     description:
       "Strategic system design, configuration, and data load deployment of an asset maintenance architecture for a highly scaled gas processing and compression operation. Built using SAP PM modules integrated with real-time field-to-office sync mechanisms to manage expanding regional gathering systems.",
     equipment: [
@@ -55,7 +56,7 @@ const projectsData = [
   {
     title: "MMS Implementation & Procedure Development",
     location: "Multiple Processing Facilities, USA",
-   image: import.meta.env.BASE_URL + "image28.png",
+   image: import.meta.env.BASE_URL + "image28.webp",
     description:
       "Enterprise Maximo integration program deployed concurrently across approximately twenty-five independent gas processing assets for a major midstream provider. Scope features location hierarchy redesign alongside standardized operations manual execution to optimize field-level visibility.",
     equipment: [
@@ -77,7 +78,7 @@ export default function DataManagmentProject() {
       {/* ================= HERO SECTION ================= */}
       <section className="relative w-full h-[600px] bg-slate-950 flex items-center overflow-hidden">
         <img
-          src={import.meta.env.BASE_URL + "image18.png"}
+          src={import.meta.env.BASE_URL + "image18.webp"}
           alt="Maintenance Management Systems Engineering"
           className="absolute inset-0 w-full h-full object-cover filter brightness-[0.35] contrast-[1.05]"
         />
@@ -238,10 +239,10 @@ export default function DataManagmentProject() {
             From industrial FEED feasibility studies to structural construction and field commissioning support, we deliver complex lifecycle infrastructure solutions.
           </p>
           <div className="pt-4">
-            <button className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
+            <Link to="/contact-us" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
               Contact Us
               <ArrowRight size={16} />
-            </button>
+            </Link>
           </div>
         </div>
       </section>

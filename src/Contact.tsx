@@ -12,8 +12,13 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const data = new FormData(e.currentTarget as HTMLFormElement);
+    const name = `${data.get("firstName")} ${data.get("lastName")}`;
+    const subject = encodeURIComponent(`Website enquiry from ${name}`);
+    const body = encodeURIComponent(`${data.get("message")}\n\nName: ${name}\nEmail: ${data.get("email")}`);
+    window.location.href = `mailto:info@tecnicoepc.com?subject=${subject}&body=${body}`;
     setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 4000);
+    setTimeout(() => setIsSubmitted(false), 8000);
   };
 
   return (
@@ -55,7 +60,7 @@ export default function Contact() {
                 <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight">Reach us via:</h3>
               </div>
               <a 
-                href="mailto:tecnico@gmail.com" 
+                href="mailto:info@tecnicoepc.com" 
                 className="inline-flex items-center gap-2 text-white hover:text-sky-400 font-extrabold text-base sm:text-lg tracking-wide border-b border-dashed border-slate-700 hover:border-sky-400 pb-0.5 transition-colors group/link"
               >
                 info@tecnicoepc.com
@@ -80,9 +85,9 @@ export default function Contact() {
               <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-500 border border-emerald-100 shadow-sm">
                 <Mail size={20} />
               </div>
-              <h3 className="text-lg font-black text-slate-900">Transmission Successful</h3>
+              <h3 className="text-lg font-black text-slate-900">Almost done</h3>
               <p className="text-xs text-slate-500 font-medium max-w-xs">
-                Your parameters have been passed over to our internal management stack.
+                Press send in your email app to deliver the message. If nothing opened, email info@tecnicoepc.com.
               </p>
             </motion.div>
           )}
@@ -94,7 +99,8 @@ export default function Contact() {
                 <input
                   type="text"
                   required
-                  placeholder="Enter your first name"
+                  name="firstName"
+                placeholder="Enter your first name"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:bg-white focus:border-[#0B6C98] focus:ring-4 focus:ring-[#0B6C98]/5 focus:outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
                 />
               </div>
@@ -104,7 +110,8 @@ export default function Contact() {
                 <input
                   type="text"
                   required
-                  placeholder="Enter your last name"
+                  name="lastName"
+                placeholder="Enter your last name"
                   className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:bg-white focus:border-[#0B6C98] focus:ring-4 focus:ring-[#0B6C98]/5 focus:outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
                 />
               </div>
@@ -115,16 +122,18 @@ export default function Contact() {
               <input
                 type="email"
                 required
+                name="email"
                 placeholder="Enter your email"
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:bg-white focus:border-[#0B6C98] focus:ring-4 focus:ring-[#0B6C98]/5 focus:outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">Message Parameters</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">Message</label>
               <textarea
                 rows={4}
                 required
+                name="message"
                 placeholder="Write your message..."
                 className="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm focus:bg-white focus:border-[#0B6C98] focus:ring-4 focus:ring-[#0B6C98]/5 focus:outline-none transition-all font-medium text-slate-900 placeholder:text-slate-400 resize-none"
               ></textarea>

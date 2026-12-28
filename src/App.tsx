@@ -1,7 +1,8 @@
 // App.tsx
 // React + TypeScript + React Router v6
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Home from "./Home";   // Adjust the import paths based on your file structure
 import About from "./About"; // Adjust the import paths based on your file structure
 import Services from "./Services";
@@ -17,9 +18,18 @@ import EngineeringProject from "./EngineeringProject";
 import DataManagementProject from "./DataManagmentProject";
 import RiskManagementProject from "./RiskManagementProject";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
-    <BrowserRouter >
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
       <Routes>
         {/* Primary Page Routes */}
         <Route path="/" element={<Home />} />

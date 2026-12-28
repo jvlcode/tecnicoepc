@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // Engineering.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -83,7 +84,7 @@ export default function Engineering() {
             {/* LEFT IMAGE */}
             <div className="lg:col-span-5 relative min-h-[450px] lg:min-h-[750px] bg-slate-950 group overflow-hidden">
               <img
-                src={import.meta.env.BASE_URL + "image15.png"}
+                src={import.meta.env.BASE_URL + "image15.webp"}
                 alt="Engineering Blueprint Draft Layout"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 filter brightness-90 contrast-[1.02]"
               />
@@ -139,7 +140,7 @@ export default function Engineering() {
       <section className="relative h-[450px] sm:h-[550px] overflow-hidden bg-slate-950 flex items-center justify-center">
         {/* BACKGROUND IMAGE */}
         <img
-          src="/images/engineering-banner.jpg"
+          src={import.meta.env.BASE_URL + "image3.webp"}
           alt="Heavy Industrial Engineering Banner Infrastructure"
           className="absolute inset-0 w-full h-full object-cover filter brightness-50 contrast-[1.05]"
         />
@@ -193,10 +194,10 @@ export default function Engineering() {
               </p>
 
               <div className="pt-4">
-                <button className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl inline-flex items-center gap-2 transition-all shadow-md group">
+                <Link to="/contact-us" className="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-widest px-6 py-3.5 rounded-xl inline-flex items-center gap-2 transition-all shadow-md group">
                   Consultation Request
                   <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </button>
+                </Link>
               </div>
 
             </div>
@@ -204,7 +205,7 @@ export default function Engineering() {
             {/* RIGHT IMAGE */}
             <div className="lg:col-span-6 relative h-[450px] lg:min-h-[650px] w-full self-stretch bg-slate-100">
               <img
-                src={import.meta.env.BASE_URL + "image16.png"}
+                src={import.meta.env.BASE_URL + "image16.webp"}
                 alt="Industrial Engineering Team Collaboration Operations"
                 className="absolute inset-0 w-full h-full object-cover filter brightness-95 contrast-[1.01]"
               />

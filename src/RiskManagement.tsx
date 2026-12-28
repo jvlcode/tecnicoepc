@@ -60,7 +60,7 @@ export default function RiskManagementPage() {
       <section className="relative w-full h-[550px] bg-slate-950 flex items-center overflow-hidden">
         {/* Background Image utilizing exact asset paths matching design blueprint tokens */}
         <img
-          src={import.meta.env.BASE_URL + "image20.png"}
+          src={import.meta.env.BASE_URL + "image20.webp"}
           alt="Risk Management"
           className="absolute inset-0 w-full h-full object-cover filter brightness-[0.4] contrast-[1.05]"
         />
@@ -112,7 +112,7 @@ export default function RiskManagementPage() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-[#0B6C98]/10 to-sky-400/10 rounded-3xl blur-lg transition-transform duration-500 group-hover:scale-[1.02]"></div>
           <div className="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white aspect-[4/3]">
             <img
-              src={import.meta.env.BASE_URL + "image19.png"}
+              src={import.meta.env.BASE_URL + "image19.webp"}
               alt="Safety and Compliance"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103"
             />

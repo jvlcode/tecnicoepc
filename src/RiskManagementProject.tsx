@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // RiskManagementProjectsPage.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -18,7 +19,7 @@ const projectsData = [
   {
     title: "PSM Program Development (29 CFR 1910.119)",
     location: "West Texas, USA",
-   image: import.meta.env.BASE_URL + "image29.png",
+   image: import.meta.env.BASE_URL + "image29.webp",
     description:
       "Regulatory oversight evaluation and full-scope implementation of a total Process Safety Management (PSM) program for an onshore liquid handling facility. Designed and authored complete compliance frameworks, operational forms, and workforce training modules strictly aligning with OSHA 29 CFR 1910.119 standards.",
     equipment: [
@@ -40,7 +41,7 @@ const projectsData = [
   {
     title: "Acquisition Due Diligence Support",
     location: "West Texas, USA",
-    image: import.meta.env.BASE_URL + "image30.png",
+    image: import.meta.env.BASE_URL + "image30.webp",
     description:
       "High-level midstream asset transaction technical due diligence for an infrastructure package comprising a pipeline gathering system, nine field compressor stations, and an active gas processing plant. Performed deep-dive verification of design calculations, mechanical integrity backlogs, and regulatory exposure risks.",
     equipment: [
@@ -62,7 +63,7 @@ const projectsData = [
   {
     title: "Multi-Standard PSM & CMMS Development",
     location: "Southeast New Mexico, USA",
-    image: import.meta.env.BASE_URL + "image31.png",
+    image: import.meta.env.BASE_URL + "image31.webp",
     description:
       "Cross-functional design of a unified safety management architecture integrating OSHA 14-element PSM protocols with DOT pipeline specifications (49 CFR 192 & 195). Established an asset-wide Computerized Maintenance Management System (CMMS) alongside structural integrity execution routines.",
     equipment: [
@@ -91,7 +92,7 @@ export default function RiskManagementProject() {
       {/* ================= HERO SECTION ================= */}
       <section className="relative w-full h-[600px] bg-slate-950 flex items-center overflow-hidden">
         <img
-          src={import.meta.env.BASE_URL + "image18.png"}
+          src={import.meta.env.BASE_URL + "image18.webp"}
           alt="Process Safety Management and Risk Engineering"
           className="absolute inset-0 w-full h-full object-cover filter brightness-[0.35] contrast-[1.05]"
         />
@@ -252,10 +253,10 @@ export default function RiskManagementProject() {
             From industrial FEED feasibility studies to structural construction and field commissioning support, we deliver complex lifecycle infrastructure solutions.
           </p>
           <div className="pt-4">
-            <button className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
+            <Link to="/contact-us" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
               Contact Us
               <ArrowRight size={16} />
-            </button>
+            </Link>
           </div>
         </div>
       </section>

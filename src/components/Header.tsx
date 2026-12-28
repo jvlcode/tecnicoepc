@@ -1,9 +1,17 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom"; 
-import { Menu, X } from "lucide-react"; 
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom"; 
+import { ArrowRight, Menu, X } from "lucide-react"; 
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // Fully updated layout array reflecting your exact HTML input structure
   const navItems = [
@@ -15,7 +23,7 @@ export default function Header() {
       submenu: [
         { 
           name: "Sustainability Consulting", 
-          path: "/sustainability-consulting",
+          path: "/services",
           hasNested: true,
           nestedMenu: [
             { name: "Environmental Factor", path: "/environmental-factors" },
@@ -30,7 +38,7 @@ export default function Header() {
     },
     {
       name: "Projects",
-      path: "/projects",
+      path: "/engineering-project",
       submenu: [
         { name: "Engineering Projects", path: "/engineering-project" },
         { name: "Data Management Project", path: "/data-management-project" },
@@ -41,40 +49,14 @@ export default function Header() {
     { name: "Contact Us", path: "/contact-us" },
   ];
 
-  const socialLinks = [
-    { 
-      name: "Twitter",
-      url: "https://twitter.com", 
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/>
-        </svg>
-      )
-    },
-    { 
-      name: "Instagram",
-      url: "https://instagram.com", 
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
-        </svg>
-      )
-    },
-    { 
-      name: "Facebook", 
-      url: "https://facebook.com", 
-      icon: (
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-        </svg>
-      ) 
-    },
-  ];
-
   return (
-    <header className="sticky top-0 bg-white/95 backdrop-blur-xl z-50 border-b border-slate-200/50 transition-all">
+    <header
+      className={`sticky top-0 backdrop-blur-xl z-50 border-b transition-all duration-300 ${
+        scrolled ? "bg-white border-slate-200 shadow-[0_8px_30px_rgba(15,23,42,0.08)]" : "bg-white border-slate-100"
+      }`}
+    >
+      {/* Brand accent line */}
+      <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#0B6C98] via-sky-400 to-[#0B6C98]" />
       <div className="max-w-7xl mx-auto h-20 px-6 flex items-center justify-between">
         
         {/* Left Side: Logo */}
@@ -83,7 +65,7 @@ export default function Header() {
           <div>
             <a href={`${import.meta.env.BASE_URL}`}>
               <img
-                src={`${import.meta.env.BASE_URL +"logo.jpg"}`}
+                src={`${import.meta.env.BASE_URL +"logo.png"}`}
                 alt="Tecnico EPC Logo"
                 className="h-11 w-auto object-contain mix-blend-multiply "
               />
@@ -93,17 +75,16 @@ export default function Header() {
         </div>
 
         {/* Center: Main Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8 font-bold text-sm text-slate-600 relative mx-auto h-full">
-          {navItems.map((item) => (
+        <nav className="hidden lg:flex items-center gap-1 font-bold text-sm text-slate-600 relative mx-auto h-full">
+          {navItems.filter((item) => item.path !== "/contact-us").map((item) => (
             <div key={item.name} className="relative group flex items-center h-full">
               <NavLink
                 to={item.path}
                 className={({ isActive }) => `
-                  hover:text-[#0B6C98] transition-colors relative py-1 flex items-center gap-1
-                  after:absolute after:bottom-0 after:left-0 after:h-0.5 after:bg-[#0B6C98] after:transition-all after:duration-300
-                  ${isActive && item.path === window.location.pathname
-                    ? "text-[#0B6C98] after:w-full"
-                    : "after:w-0 hover:after:w-full"}
+                  flex items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-2 transition-colors duration-200
+                  ${isActive || item.submenu?.some((sub) => sub.path === pathname || sub.nestedMenu?.some((n) => n.path === pathname))
+                    ? "bg-[#0B6C98]/10 text-[#0B6C98]"
+                    : "hover:bg-slate-100 hover:text-[#0B6C98]"}
                 `}
               >
                 <span>{item.name}</span>
@@ -169,26 +150,22 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Right Side: Social Icons */}
-        <div className="hidden md:flex items-center gap-4 flex-1 justify-end">
-          {socialLinks.map((social, index) => (
-            <a
-              key={index}
-              href={social.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={social.name}
-              className="p-2 text-slate-500 hover:text-[#0B6C98] hover:bg-slate-50 rounded-lg transition-all"
-            >
-              {social.icon}
-            </a>
-          ))}
+        {/* Right Side: contact call to action */}
+        <div className="hidden lg:flex flex-1 justify-end">
+          <Link
+            to="/contact-us"
+            className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[#0B6C98] to-sky-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#0B6C98]/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-[#0B6C98]/35"
+          >
+            Contact Us
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
+
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors border border-slate-200/50"
+          className="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors border border-slate-200/50"
         >
           {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -196,7 +173,7 @@ export default function Header() {
 
       {/* Mobile Flyout Dropdown */}
       {mobileMenuOpen && (
-        <div className="absolute top-20 left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-2xl px-6 py-6 md:hidden flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
+        <div className="absolute top-20 left-0 w-full bg-white/95 backdrop-blur-2xl border-b border-slate-200 shadow-2xl px-6 py-6 lg:hidden flex flex-col gap-4 max-h-[85vh] overflow-y-auto">
           {navItems.map((item) => (
             <div key={item.name} className="flex flex-col">
               <NavLink
@@ -241,22 +218,6 @@ export default function Header() {
               )}
             </div>
           ))}
-
-          {/* Social Icons for Mobile Panel */}
-          <div className="flex items-center gap-6 pt-4 border-t border-slate-100 justify-center">
-            {socialLinks.map((social, index) => (
-              <a
-                key={index}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.name}
-                className="p-2 text-slate-500 hover:text-[#0B6C98] transition-colors"
-              >
-                {social.icon}
-              </a>
-            ))}
-          </div>
         </div>
       )}
     </header>

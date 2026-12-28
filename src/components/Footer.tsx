@@ -1,4 +1,7 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import FooterTraffic, { FooterSky } from "./FooterTraffic";
+import FooterSkyline from "./FooterSkyline";
 
 export default function Footer() {
     return <footer id="contact" className="bg-slate-950 border-t border-slate-900 overflow-hidden relative">
@@ -22,42 +25,37 @@ export default function Footer() {
           {/* Neon Grid Mesh Glow Base */}
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(11,108,152,0.1)_0%,transparent_50%)] pointer-events-none" />
 
-          {/* Layer 1: Vector Line-art City Block Skyline Silhouette */}
-          <div className="absolute inset-x-0 bottom-16 h-36 flex justify-around items-end opacity-10 pointer-events-none select-none px-8">
-            <div className="w-12 h-24 bg-sky-400 rounded-t-lg"></div>
-            <div className="w-20 h-36 bg-sky-300 rounded-t-xl hidden sm:block"></div>
-            <div className="w-16 h-14 bg-sky-400 rounded-t-md"></div>
-            <div className="w-24 h-28 bg-sky-500 rounded-t-xl hidden md:block"></div>
-            <div className="w-14 h-20 bg-sky-300 rounded-t-md"></div>
-          </div>
+          <FooterSky />
+
+          {/* Layer 1: city skyline with dimming window lights */}
+          <FooterSkyline />
 
           {/* Layer 2: Central Floating Core Brand Monument */}
-          <div className="absolute left-1/2 bottom-20 transform -translate-x-1/2 z-30">
-            <motion.div 
-              whileHover={{ scale: 1.05 }}
-              className="bg-yellow-300 border-4 border-slate-950 text-slate-950 px-12 py-3.5 text-xl font-black tracking-widest rounded-2xl shadow-[0_20px_40px_rgba(234,179,8,0.25)] text-center uppercase cursor-pointer"
-            >
-              TECNICO
+          <div className="absolute left-1/2 bottom-20 -translate-x-1/2 z-30">
+            <motion.div whileHover={{ y: -4, scale: 1.04 }} whileTap={{ scale: 0.97 }}>
+              <Link
+                to="/"
+                aria-label="Tecnico EPC home"
+                className="group relative block rounded-2xl border-4 border-slate-950 bg-yellow-300 shadow-[0_0_28px_rgba(234,179,8,0.35),0_14px_30px_rgba(0,0,0,0.6)] hover:shadow-[0_0_44px_rgba(234,179,8,0.65),0_18px_36px_rgba(0,0,0,0.6)] transition-shadow duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-400"
+              >
+                <span className="relative block overflow-hidden rounded-xl px-10 py-2.5 text-center shadow-[inset_0_2px_0_rgba(255,255,255,0.7),inset_0_-4px_0_rgba(202,138,4,0.45)]">
+                  {/* Light sweep across the face */}
+                  <span className="tecnico-shine absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                  <span className="relative block text-xl font-black tracking-[0.28em] text-slate-950">
+                    TECNICO
+                  </span>
+                  <span className="relative mt-0.5 flex items-center justify-center gap-2 text-[9px] font-black uppercase tracking-[0.35em] text-slate-950">
+                    <span className="h-px w-5 bg-slate-950/60" />
+                    EPC
+                    <span className="h-px w-5 bg-slate-950/60" />
+                  </span>
+                </span>
+              </Link>
             </motion.div>
           </div>
 
-          {/* Layer 3: Lane A - Car Cross Loop (Westbound) */}
-          <motion.div
-            className="absolute bottom-5 text-4xl pointer-events-none select-none z-20 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
-            animate={{ x: ["-10vw", "110vw"] }}
-            transition={{ repeat: Infinity, duration: 16, ease: "linear" }}
-          >
-           <img height={80} width={80} src="https://cdn-icons-png.flaticon.com/512/3085/3085330.png" alt="" />
-          </motion.div>
-
-          {/* Layer 4: Lane B - Cyclist Cross Loop (Eastbound) */}
-          <motion.div
-            className="absolute bottom-5 text-3xl pointer-events-none select-none z-20 drop-shadow-[0_4px_12px_rgba(0,0,0,0.5)]"
-            animate={{ x: ["110vw", "-10vw"] }}
-            transition={{ repeat: Infinity, duration: 24, ease: "linear" }}
-          >
-            🚴
-          </motion.div>
+          {/* Layers 3 and 4: car and cyclist */}
+          <FooterTraffic />
 
           {/* Layer 5: Realistic Dual-Lane Asphalt Structural Base */}
           <div className="w-full h-16 bg-slate-900 border-t border-slate-800 relative flex flex-col justify-center shadow-[inset_0_10px_20px_rgba(0,0,0,0.6)]">
@@ -71,10 +69,6 @@ export default function Footer() {
           <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="font-medium text-slate-400 text-center sm:text-left">
               &copy; {new Date().getFullYear()} Tecnico EPC Projects Global Pvt. Limited. All Rights Reserved.
-            </div>
-            <div className="flex gap-6 text-slate-500 font-bold tracking-wide">
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Privacy Charter</a>
             </div>
           </div>
         </div>

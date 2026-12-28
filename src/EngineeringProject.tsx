@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // EngineeringProjectsPage.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -18,7 +19,7 @@ const projectsData = [
   {
     title: "Onshore Oil & Gas Processing Facility",
     location: "Anchor Point, AK, USA",
-    image: import.meta.env.BASE_URL + "image22.png", // Dynamically driven via base path configuration
+    image: import.meta.env.BASE_URL + "image22.webp", // Dynamically driven via base path configuration
     description:
       "Complete engineering and construction management for a 20 oil production and 10 water injection well facility on the Kenai Peninsula. Rated at a daily operating threshold of 10,000 BOPD, 10,000 BWPD, and 15 MMSCFD, utilizing complex reciprocating compression train loops, glycol dehydration units, and truck-loading automation matrix systems.",
     equipment: [
@@ -40,7 +41,7 @@ const projectsData = [
   {
     title: "Natural Gas Compressor Station",
     location: "Reeves County, TX, USA",
-    image: import.meta.env.BASE_URL + "image23.png",
+    image: import.meta.env.BASE_URL + "image23.webp",
     description:
       "Full-scope engineering and design execution for a compact four-acre compressor facility with advanced integration. Engineered with foundational separation, high-pressure compression runs, and customized dehydration systems securely sized to baseline 40 MMSCFD with active provisions for modular site expansions.",
     equipment: [
@@ -63,7 +64,7 @@ const projectsData = [
   {
     title: "Pipeline Meter Stations",
     location: "West Texas, USA",
-    image:  import.meta.env.BASE_URL + "image24.png",
+    image:  import.meta.env.BASE_URL + "image24.webp",
     description:
       "Advanced engineering, validation, and layout support for multiple custom pipeline meter stations deployed regionally and nationally. Design pathways meticulously account for complex hot tap architectures, pipeline riser integration, right-of-way (ROW) compliance mapping, and geotechnical analysis following high-tier DOT mandates.",
     equipment: [
@@ -85,7 +86,7 @@ const projectsData = [
   {
     title: "Pipeline Pump Station",
     location: "Dunn County, ND, USA",
-    image:  import.meta.env.BASE_URL + "image25.png",
+    image:  import.meta.env.BASE_URL + "image25.webp",
     description:
       "Structural engineering design and system optimization for a high-output produced water pump station built over a one-acre operational footprint. Directs technical routing loops through 3,000-barrel combined capacity storage layouts, delivering highly specialized booster pump discharges calibrated to 450 BPH at 400 PSIG.",
     equipment: [
@@ -105,7 +106,7 @@ const projectsData = [
   {
     title: "Gas Plant Repurposing",
     location: "Amarillo, TX, USA",
-    image:  import.meta.env.BASE_URL + "image26.png",
+    image:  import.meta.env.BASE_URL + "image26.webp",
     description:
       "Execution of a detailed FEED study and fast-track brownfield engineering matrix to successfully isolate, bypass, and abandon legacy cryogenic treatment sections. Upgraded the asset's active process machinery to meet new transactional client requirements, managing variable toxic feed streams containing up to 300 PPM H2S and 2% CO2.",
     equipment: [
@@ -127,7 +128,7 @@ const projectsData = [
   {
     title: "Compressor Station Rehabilitation",
     location: "Potter County, PA, USA",
-    image: import.meta.env.BASE_URL + "image27.png",
+    image: import.meta.env.BASE_URL + "image27.webp",
     description:
       "Comprehensive multi-phase rehabilitation strategy spanning Pre-FEED, FEED, and structural detailed design to return a key regional compressor station back into active regulatory compliance. Overhauled above-ground yard manifolds, engineered full molecular sieve dehydration replacements, and converted critical actuator lines.",
     equipment: [
@@ -156,7 +157,7 @@ export default function EngineeringProject() {
       {/* ================= HERO SECTION ================= */}
       <section className="relative w-full h-[600px] bg-slate-950 flex items-center overflow-hidden">
         <img
-          src={import.meta.env.BASE_URL + "image21.png"}
+          src={import.meta.env.BASE_URL + "image21.webp"}
           alt="Engineering Industrial Portfolio Banner"
           className="absolute inset-0 w-full h-full object-cover filter brightness-[0.35] contrast-[1.05]"
         />
@@ -317,10 +318,10 @@ export default function EngineeringProject() {
             From industrial FEED feasibility studies to structural construction and field commissioning support, we deliver complex lifecycle infrastructure solutions.
           </p>
           <div className="pt-4">
-            <button className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
+            <Link to="/contact-us" className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#0B6C98] hover:bg-[#09577b] text-white rounded-xl font-bold tracking-wide text-sm shadow-lg shadow-sky-950/50 transition-all active:scale-98">
               Contact Us
               <ArrowRight size={16} />
-            </button>
+            </Link>
           </div>
         </div>
       </section>

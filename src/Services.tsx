@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // Premium Tecnico EPC Services.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -104,7 +105,7 @@ export default function Services() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-[#0B6C98]/10 to-sky-400/10 rounded-[2.5rem] blur-lg transition-transform duration-500 group-hover:scale-105"></div>
           <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/3] bg-slate-950 border border-slate-800">
             <img 
-              src="/image9.png" 
+              src={import.meta.env.BASE_URL + "image9.webp"} 
               alt="Sustainable Grid System Architecture" 
               className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
             />
@@ -170,7 +171,7 @@ export default function Services() {
                 ].map((tab) => (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
+                    onClick={() => setActiveTab(tab.id as typeof activeTab)}
                     className={`flex items-center gap-3 px-5 py-4 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 border text-left ${
                       activeTab === tab.id
                         ? "bg-[#0B6C98] border-transparent text-white shadow-xl shadow-[#0B6C98]/10"
@@ -234,7 +235,7 @@ export default function Services() {
           <div className="absolute -inset-4 bg-slate-200 rounded-[2.5rem] blur-xl opacity-50 transition-all group-hover:opacity-80" />
           <div className="relative rounded-[2rem] overflow-hidden shadow-xl aspect-[16/11] bg-slate-900">
             <img 
-              src="/image10.png" 
+              src={import.meta.env.BASE_URL + "image10.webp"} 
               alt="Corporate Analytics Review Sessions" 
               className="w-full h-full object-cover transform group-hover:scale-102 transition-transform duration-500"
             />
@@ -293,10 +294,10 @@ export default function Services() {
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             Ready To Optimize Your Global ESG Performance?
           </h2>
-          <button className="bg-white text-[#0B6C98] hover:bg-slate-50 border border-transparent font-black text-sm px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all transform hover:-translate-y-0.5 shadow-xl shadow-black/10 group">
+          <Link to="/contact-us" className="bg-white text-[#0B6C98] hover:bg-slate-50 border border-transparent font-black text-sm px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all transform hover:-translate-y-0.5 shadow-xl shadow-black/10 group">
             Initiate Consultation 
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-          </button>
+          </Link>
         </div>
       </section>
 

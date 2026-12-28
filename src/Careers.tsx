@@ -1,3 +1,4 @@
+import Footer from "./components/Footer";
 // Premium Tecnico EPC Careers.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -155,24 +156,7 @@ export default function Careers() {
       </main>
 
       {/* FOOTER ANCHOR BLOCK */}
-      <footer className="bg-slate-950 border-t border-slate-900 overflow-hidden relative">
-        {/* Realistic asphalt/divider structural design replication from Home.tsx */}
-        <div className="w-full h-10 bg-slate-900 border-t border-slate-800 relative flex flex-col justify-center shadow-[inset_0_10px_20px_rgba(0,0,0,0.6)]">
-          <div className="w-full border-t-2 border-dashed border-yellow-500/20 h-0"></div>
-        </div>
-
-        <div className="bg-slate-950 text-slate-500 text-xs py-6 relative z-40 border-t border-slate-900/60">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div className="font-medium text-slate-400 text-center sm:text-left">
-              &copy; {new Date().getFullYear()} Tecnico EPC Projects Global Pvt. Limited. All Rights Reserved.
-            </div>
-            <div className="flex gap-6 text-slate-500 font-bold tracking-wide">
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Privacy Charter</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+      <Footer />
 
     </div>
   );

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 // EnvironmentalFactors.tsx
 // React + TypeScript + Tailwind CSS + Framer Motion + Lucide Icons
 
@@ -80,7 +81,7 @@ export default function EnvironmentalFactors() {
       <section id="home" className="relative h-[65vh] min-h-[500px] w-full overflow-hidden bg-slate-950 flex items-end pb-16">
         <div 
           className="absolute inset-0 z-0 bg-cover bg-center origin-bottom pointer-events-none filter brightness-75 contrast-[1.05]"
-          style={{ backgroundImage: `url(${import.meta.env.BASE_URL + "image12.png"})` }}
+          style={{ backgroundImage: `url(${import.meta.env.BASE_URL + "image12.webp"})` }}
         />
         <div className="absolute inset-0 z-10 bg-[radial-gradient(rgba(14,165,233,0.12)_1.5px,transparent_1.5px)] [background-size:24px_24px] pointer-events-none" />
         <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-95"></div>
@@ -129,7 +130,7 @@ export default function EnvironmentalFactors() {
           <div className="absolute -inset-4 bg-gradient-to-tr from-[#0B6C98]/10 to-emerald-400/10 rounded-[2.5rem] blur-lg transition-transform duration-500 group-hover:scale-105"></div>
           <div className="relative rounded-[2rem] overflow-hidden shadow-2xl aspect-[4/3] bg-slate-950 border border-slate-800">
             <img 
-              src={`${import.meta.env.BASE_URL + "image9.png"}` }
+              src={`${import.meta.env.BASE_URL + "image9.webp"}` }
               alt="Sustainable Infrastructure Asset Execution" 
               className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-all duration-700"
             />
@@ -172,7 +173,7 @@ export default function EnvironmentalFactors() {
                 ].map((tab) => (
                   <button
                     key={tab.id}
-                    onClick={() => setActiveTab(tab.id as any)}
+                    onClick={() => setActiveTab(tab.id as typeof activeTab)}
                     className={`flex items-center gap-3 px-5 py-4 rounded-xl text-xs font-bold tracking-wide transition-all duration-300 border text-left ${
                       activeTab === tab.id
                         ? "bg-[#0B6C98] border-transparent text-white shadow-xl shadow-[#0B6C98]/10"
@@ -272,10 +273,10 @@ export default function EnvironmentalFactors() {
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
             Ready to Optimize Your Environmental Alignment?
           </h2>
-          <button className="bg-white text-[#0B6C98] hover:bg-slate-50 border border-transparent font-black text-sm px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all transform hover:-translate-y-0.5 shadow-xl shadow-black/10 group">
+          <Link to="/contact-us" className="bg-white text-[#0B6C98] hover:bg-slate-50 border border-transparent font-black text-sm px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-all transform hover:-translate-y-0.5 shadow-xl shadow-black/10 group">
             Contact Our ESG Team
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-          </button>
+          </Link>
         </div>
       </section>
 
